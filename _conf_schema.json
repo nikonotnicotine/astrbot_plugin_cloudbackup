@@ -1,0 +1,74 @@
+{
+    "backup_interval_days": {
+        "type": "int",
+        "description": "每隔几天执行一次备份",
+        "default": 1,
+        "hint": "默认为1，即每天执行"
+    },
+    "backup_hour": {
+        "type": "int",
+        "description": "每天几点执行自动备份 (0-23)",
+        "default": 4,
+        "hint": "默认凌晨4点执行"
+    },
+    "backup_minute": {
+        "type": "int",
+        "description": "执行备份的分钟 (0-59)",
+        "default": 0,
+        "hint": "默认0分"
+    },
+    "max_backups": {
+        "type": "int",
+        "description": "最多保留的本地备份文件数量",
+        "default": 7,
+        "hint": "超出数量后会自动删除最旧的备份。填 0 表示不限制。"
+    },
+    "backup_path": {
+        "type": "string",
+        "description": "自定义本地备份路径",
+        "default": "data/backups",
+        "hint": "默认为 data/backups（即 AstrBot/data/backups）"
+    },
+    "enable_s3_upload": {
+        "type": "bool",
+        "description": "是否开启缤纷云 (S3兼容) 自动上传",
+        "default": false,
+        "hint": "开启前请确保已在终端执行过 pip install boto3"
+    },
+    "delete_local_after_upload": {
+        "type": "bool",
+        "description": "云端上传成功后是否删除本地备份",
+        "default": false,
+        "hint": "开启后，若缤纷云上传成功，则自动删除本地生成的压缩包以节省空间"
+    },
+    "max_cloud_backups": {
+        "type": "int",
+        "description": "最多保留的云端备份数量",
+        "default": 7,
+        "hint": "开启云上传后生效，自动删除云端旧备份。填 0 表示不限制。"
+    },
+    "s3_endpoint": {
+        "type": "string",
+        "description": "缤纷云 Endpoint URL",
+        "default": "https://s3.bitiful.net",
+        "hint": "如: https://s3.bitiful.net"
+    },
+    "s3_access_key": {
+        "type": "string",
+        "description": "缤纷云 Access Key (AK)",
+        "default": "",
+        "hint": "在缤纷云控制台的密钥管理中获取"
+    },
+    "s3_secret_key": {
+        "type": "string",
+        "description": "缤纷云 Secret Key (SK)",
+        "default": "",
+        "hint": "在缤纷云控制台的密钥管理中获取"
+    },
+    "s3_bucket": {
+        "type": "string",
+        "description": "存储桶名称 (Bucket Name)",
+        "default": "",
+        "hint": "你创建的存储桶的英文名称"
+    }
+}

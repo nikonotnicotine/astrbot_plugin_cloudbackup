@@ -1,0 +1,6 @@
+name: astrbot_plugin_cloudbackup
+display_name: 定时云端备份
+desc: 每天定时自动打包备份机器人的数据并上传至缤纷云
+version: 1.2.2
+author: nikonotnicotine
+repo: https://github.com/nikonotnicotine/astrobot_plugin_cloudbackup
